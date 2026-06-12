@@ -1,7 +1,16 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import {
+    BarChart3,
+    Boxes,
+    Factory,
+    LayoutGrid,
+    Package,
+    ShoppingCart,
+    Tags,
+    Truck,
+    Users,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -14,26 +23,99 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
-import type { NavItem } from '@/types';
+import { index as categoriesIndex } from '@/routes/categories';
+import { index as customersIndex } from '@/routes/customers';
+import { index as inventoryIndex } from '@/routes/inventory';
+import { index as posIndex } from '@/routes/pos';
+import { index as productsIndex } from '@/routes/products';
+import { index as purchaseOrdersIndex } from '@/routes/purchase-orders';
+import { index as reportsIndex } from '@/routes/reports';
+import { index as suppliersIndex } from '@/routes/suppliers';
+import type { NavGroup } from '@/types';
 
-const mainNavItems: NavItem[] = [
+const navGroups: NavGroup[] = [
     {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
+        label: 'Operations',
+        items: [
+            {
+                title: 'Dashboard',
+                href: dashboard(),
+                icon: LayoutGrid,
+            },
+            {
+                title: 'Point of Sale',
+                href: posIndex(),
+                icon: ShoppingCart,
+                permission: 'access pos',
+            },
+        ],
     },
-];
-
-const footerNavItems: NavItem[] = [
     {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
+        label: 'Catalog',
+        items: [
+            {
+                title: 'Products',
+                href: productsIndex(),
+                icon: Package,
+                permission: 'view products',
+            },
+            {
+                title: 'Categories',
+                href: categoriesIndex(),
+                icon: Tags,
+                permission: 'view categories',
+            },
+        ],
     },
     {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
+        label: 'Purchasing',
+        items: [
+            {
+                title: 'Suppliers',
+                href: suppliersIndex(),
+                icon: Factory,
+                permission: 'view suppliers',
+            },
+            {
+                title: 'Purchase Orders',
+                href: purchaseOrdersIndex(),
+                icon: Truck,
+                permission: 'view purchase orders',
+            },
+        ],
+    },
+    {
+        label: 'Inventory',
+        items: [
+            {
+                title: 'Inventory',
+                href: inventoryIndex(),
+                icon: Boxes,
+                permission: 'view inventory',
+            },
+        ],
+    },
+    {
+        label: 'Customers',
+        items: [
+            {
+                title: 'Customers',
+                href: customersIndex(),
+                icon: Users,
+                permission: 'view customers',
+            },
+        ],
+    },
+    {
+        label: 'Insights',
+        items: [
+            {
+                title: 'Reports',
+                href: reportsIndex(),
+                icon: BarChart3,
+                permission: 'view reports',
+            },
+        ],
     },
 ];
 
@@ -53,11 +135,16 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} />
+                {navGroups.map((group) => (
+                    <NavMain
+                        key={group.label}
+                        label={group.label}
+                        items={group.items}
+                    />
+                ))}
             </SidebarContent>
 
             <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

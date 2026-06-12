@@ -1,5 +1,6 @@
 export type User = {
     id: number;
+    branch_id: number | null;
     name: string;
     email: string;
     avatar?: string;
@@ -10,8 +11,19 @@ export type User = {
     [key: string]: unknown;
 };
 
+export type Branch = {
+    id: number;
+    name: string;
+    address: string | null;
+    phone: string | null;
+    is_active: boolean;
+};
+
 export type Auth = {
     user: User;
+    roles: string[];
+    permissions: string[];
+    branch: Branch | null;
 };
 
 /* @chisel-passkeys */
